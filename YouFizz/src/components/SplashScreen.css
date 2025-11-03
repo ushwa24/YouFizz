@@ -1,0 +1,96 @@
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: splashFadeIn 0.5s ease;
+}
+
+.splash-screen.fade-out {
+  animation: splashFadeOut 0.5s ease forwards;
+}
+
+.splash-content {
+  text-align: center;
+  animation: splashScale 0.8s ease;
+}
+
+.splash-icon {
+  font-size: 5em;
+  margin-bottom: 24px;
+  animation: splashBounce 1s ease-in-out infinite;
+}
+
+.splash-content h1 {
+  margin: 0 0 8px 0;
+  font-size: 2.5em;
+  color: rgba(255, 255, 255, 0.87);
+  font-weight: 700;
+}
+
+.splash-content p {
+  margin: 0;
+  font-size: 1.2em;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splashFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes splashScale {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splashBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .splash-screen {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  }
+
+  .splash-content h1 {
+    color: #213547;
+  }
+
+  .splash-content p {
+    color: rgba(33, 53, 71, 0.7);
+  }
+}
